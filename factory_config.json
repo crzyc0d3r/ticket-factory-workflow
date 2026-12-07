@@ -1,0 +1,12 @@
+{
+  "default_branch": "main",
+  "max_diff_lines": 100,
+  "protected_paths": ["security/", "factory_config.json", "workpiece_checks.py"],
+  "check": ["{python}", "-B", "-m", "unittest", "-v", "workpiece_checks"],
+  "criteria": {
+    "title_case": "workpiece_checks.SearchChecks.test_title_case",
+    "authors": "workpiece_checks.SearchChecks.test_author",
+    "empty_query": "workpiece_checks.SearchChecks.test_blank_and_no_matches",
+    "filtered_count": "workpiece_checks.CountChecks.test_counts"
+  }
+}
