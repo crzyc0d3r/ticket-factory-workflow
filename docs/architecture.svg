@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="805" height="1126" viewBox="0 0 805 1126" role="img" aria-labelledby="title description">
+  <title id="title">Ticket Factory Workflow · Architecture and data flow</title>
+  <desc id="description">Markdown ticket → Spec with named acceptance tests. Spec with named acceptance tests → Builder Git worktree. Builder Git worktree → Fresh inspection subprocesses. Fresh inspection subprocesses → Builder Git worktree (FAIL). Fresh inspection subprocesses → Protected path and diff gate (PASS + exact revision). Protected path and diff gate → Needs human (Escalate). Protected path and diff gate → Exclusive serial merge queue. Exclusive serial merge queue → Test combined tree. Test combined tree → Local merge commit (Pass). Test combined tree → Rework; main unchanged (Fail or conflict). Markdown ticket → Supervisor JSON ledger. Spec with named acceptance tests → Supervisor JSON ledger. Fresh inspection subprocesses → Supervisor JSON ledger. Protected path and diff gate → Supervisor JSON ledger. Exclusive serial merge queue → Supervisor JSON ledger.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-branch" class="glyph"><circle cx="12" cy="8" r="5"/><circle cx="12" cy="40" r="5"/><circle cx="36" cy="8" r="5"/><path d="M12 13v22m24-22c0 21-24 3-24 22"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-clock" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M24 11v14l9 6"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="i-join" class="glyph"><circle cx="10" cy="8" r="5"/><circle cx="24" cy="40" r="5"/><circle cx="38" cy="8" r="5"/><path d="M10 13c0 12 14 7 14 22m14-22c0 12-14 7-14 22"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+  </defs>
+  <rect x="1" y="1" width="803" height="1124" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M596.64,68.21 C589.58,78.94 581.59,91.08 573.93,102.72" class="edge-bg"/><path d="M596.64,68.21 C589.58,78.94 581.59,91.08 573.93,102.72" class="edge"/><polygon class="arrow" points="576.96,104.67 568.29,111.29 570.94,100.71"/></g>
+    <g class="gray"><path d="M520.12,191.34 C513.94,202.13 507.13,214.02 500.69,225.26" class="edge-bg"/><path d="M520.12,191.34 C513.94,202.13 507.13,214.02 500.69,225.26" class="edge"/><polygon class="arrow" points="503.84,227.01 495.6,234.16 497.59,223.43"/></g>
+    <g class="gray"><path d="M468.25,306.35 C467.1,313.78 466.09,321.64 465.5,329 464.29,344.18 464.53,360.72 465.36,375.81" class="edge-bg"/><path d="M468.25,306.35 C467.1,313.78 466.09,321.64 465.5,329 464.29,344.18 464.53,360.72 465.36,375.81" class="edge"/><polygon class="arrow" points="468.94,375.29 466.04,385.81 461.75,375.78"/></g>
+    <g class="red"><path d="M471.47,389.59 C472.01,368.77 472.69,342.62 473.27,320.38" class="edge-bg"/><path d="M471.47,389.59 C472.01,368.77 472.69,342.62 473.27,320.38" class="edge"/><polygon class="arrow" points="469.66,320.55 473.53,310.35 476.87,320.74"/></g>
+    <g class="green"><path d="M446.38,466.3 C441.91,473.71 437.42,481.52 433.5,489 421.94,511.08 410.67,536.29 401.59,557.8" class="edge-bg"/><path d="M446.38,466.3 C441.91,473.71 437.42,481.52 433.5,489 421.94,511.08 410.67,536.29 401.59,557.8" class="edge"/><polygon class="arrow" points="405.03,558.9 397.75,567.02 398.38,556.12"/></g>
+    <g class="gray"><path d="M310.17,647.39 C296.3,654.8 281.91,662.58 268.5,670 234.95,688.57 198.04,709.76 167.21,727.67" class="edge-bg"/><path d="M310.17,647.39 C296.3,654.8 281.91,662.58 268.5,670 234.95,688.57 198.04,709.76 167.21,727.67" class="edge"/><polygon class="arrow" points="169.39,730.57 158.67,732.64 165.76,724.34"/></g>
+    <g class="gray"><path d="M375.57,647.45 C372.3,668.13 368.19,694.13 364.62,716.68" class="edge-bg"/><path d="M375.57,647.45 C372.3,668.13 368.19,694.13 364.62,716.68" class="edge"/><polygon class="arrow" points="368.21,717.06 363.04,726.67 361.09,715.93"/></g>
+    <g class="gray"><path d="M345.65,807.35 C342.61,817.79 339.28,829.26 336.11,840.18" class="edge-bg"/><path d="M345.65,807.35 C342.61,817.79 339.28,829.26 336.11,840.18" class="edge"/><polygon class="arrow" points="339.65,840.91 333.31,849.8 332.72,838.9"/></g>
+    <g class="green"><path d="M288.99,922.29 C267.27,943.87 238.74,972.2 215.24,995.55" class="edge-bg"/><path d="M288.99,922.29 C267.27,943.87 238.74,972.2 215.24,995.55" class="edge"/><polygon class="arrow" points="217.82,998.07 207.97,1002.77 212.74,992.96"/></g>
+    <g class="red"><path d="M356.01,922.29 C377.73,943.87 406.25,972.2 429.76,995.55" class="edge-bg"/><path d="M356.01,922.29 C377.73,943.87 406.25,972.2 429.76,995.55" class="edge"/><polygon class="arrow" points="432.26,992.96 437.03,1002.77 427.18,998.07"/></g>
+    <g class="gray"><path d="M655.2,68.16 C675.03,89.8 695.5,119.9 695.5,152 695.5,152 695.5,152 695.5,770 695.5,797.66 679.88,823.34 662.2,843.55" class="edge-bg"/><path d="M655.2,68.16 C675.03,89.8 695.5,119.9 695.5,152 695.5,152 695.5,152 695.5,770 695.5,797.66 679.88,823.34 662.2,843.55" class="edge"/><polygon class="arrow" points="664.89,845.95 655.23,851.02 659.62,841.03"/></g>
+    <g class="gray"><path d="M596.21,191.45 C619.11,211.83 640.5,239.33 640.5,271 640.5,271 640.5,271 640.5,770 640.5,793.54 635.08,819.02 629,840.17" class="edge-bg"/><path d="M596.21,191.45 C619.11,211.83 640.5,239.33 640.5,271 640.5,271 640.5,271 640.5,770 640.5,793.54 635.08,819.02 629,840.17" class="edge"/><polygon class="arrow" points="632.47,841.16 626.01,849.95 625.58,839.05"/></g>
+    <g class="gray"><path d="M547.09,466.39 C554.99,472.96 562.09,480.47 567.5,489 603.76,546.23 610.89,746.94 612.23,839.54" class="edge-bg"/><path d="M547.09,466.39 C554.99,472.96 562.09,480.47 567.5,489 603.76,546.23 610.89,746.94 612.23,839.54" class="edge"/><polygon class="arrow" points="615.83,839.42 612.35,849.76 608.62,839.51"/></g>
+    <g class="gray"><path d="M423.35,647.42 C447.81,670.33 478.49,700.94 502.5,731 535.28,772.05 534.54,788.57 565.5,831.01 568.32,834.87 571.32,838.8 574.39,842.71" class="edge-bg"/><path d="M423.35,647.42 C447.81,670.33 478.49,700.94 502.5,731 535.28,772.05 534.54,788.57 565.5,831.01 568.32,834.87 571.32,838.8 574.39,842.71" class="edge"/><polygon class="arrow" points="577.01,840.21 580.68,850.48 571.4,844.74"/></g>
+    <g class="gray"><path d="M438.2,807.35 C466.37,820.22 498,834.68 526.5,847.7" class="edge-bg"/><path d="M438.2,807.35 C466.37,820.22 498,834.68 526.5,847.7" class="edge"/><polygon class="arrow" points="527.91,844.38 535.78,851.94 524.91,850.94"/></g>
+    <g class="ink"><rect class="node" x="507" y="0" width="223" height="68" rx="14"/><circle class="well" cx="538" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(524.8,20.8) scale(.55)"/><text x="639.5" y="40" class="main">Markdown ticket</text></g>
+    <g class="green"><rect class="node" x="429" y="115" width="225" height="76" rx="14"/><circle class="well" cx="460" cy="153" r="20"/><use xlink:href="#i-check" transform="translate(446.8,139.8) scale(.55)"/><text x="562.5" y="147.5" class="main">Spec with named</text><text x="562.5" y="170.5" class="main">acceptance tests</text></g>
+    <g class="blue"><rect class="node" x="349" y="238" width="251" height="68" rx="14"/><circle class="well" cx="380" cy="272" r="20"/><use xlink:href="#i-branch" transform="translate(366.8,258.8) scale(.55)"/><text x="495.5" y="278" class="main">Builder Git worktree</text></g>
+    <g class="violet"><rect class="node" x="362" y="390" width="217" height="76" rx="14"/><circle class="well" cx="393" cy="428" r="20"/><use xlink:href="#i-eye" transform="translate(379.8,414.8) scale(.55)"/><text x="491.5" y="422.5" class="main">Fresh inspection</text><text x="491.5" y="445.5" class="main">subprocesses</text></g>
+    <g class="violet"><rect class="node" x="242.5" y="571" width="278" height="76" rx="14"/><circle class="well" cx="273.5" cy="609" r="20"/><use xlink:href="#i-shield" transform="translate(260.3,595.8) scale(.55)"/><text x="402.5" y="603.5" class="main">Protected path and diff</text><text x="402.5" y="626.5" class="main">gate</text></g>
+    <g class="green"><rect class="node" x="0" y="735" width="197" height="68" rx="14"/><circle class="well" cx="31" cy="769" r="20"/><use xlink:href="#i-check" transform="translate(17.8,755.8) scale(.55)"/><text x="119.5" y="775" class="main">Needs human</text></g>
+    <g class="violet"><rect class="node" x="223.5" y="731" width="266" height="76" rx="14"/><circle class="well" cx="254.5" cy="769" r="20"/><use xlink:href="#i-clock" transform="translate(241.3,755.8) scale(.55)"/><text x="377.5" y="763.5" class="main">Exclusive serial merge</text><text x="377.5" y="786.5" class="main">queue</text></g>
+    <g class="green"><rect class="node" x="200.5" y="854" width="244" height="68" rx="14"/><circle class="well" cx="231.5" cy="888" r="20"/><use xlink:href="#i-join" transform="translate(218.3,874.8) scale(.55)"/><text x="343.5" y="894" class="main">Test combined tree</text></g>
+    <g class="green"><rect class="node" x="44.5" y="1006" width="254" height="68" rx="14"/><circle class="well" cx="75.5" cy="1040" r="20"/><use xlink:href="#i-join" transform="translate(62.3,1026.8) scale(.55)"/><text x="192.5" y="1046" class="main">Local merge commit</text></g>
+    <g class="green"><rect class="node" x="325.5" y="1006" width="296" height="68" rx="14"/><circle class="well" cx="356.5" cy="1040" r="20"/><use xlink:href="#i-check" transform="translate(343.3,1026.8) scale(.55)"/><text x="494.5" y="1046" class="main">Rework; main unchanged</text></g>
+    <g class="green"><rect class="node" x="472" y="854" width="281" height="68" rx="14"/><circle class="well" cx="503" cy="888" r="20"/><use xlink:href="#i-check" transform="translate(489.8,874.8) scale(.55)"/><text x="633.5" y="894" class="main">Supervisor JSON ledger</text></g>
+    <g class="red"><rect class="pill" x="476.98" y="333" width="56" height="30" rx="10"/><text x="504.98" y="353.6" class="badge">FAIL</text></g>
+    <g class="green"><rect class="pill" x="437.5" y="493" width="124" height="51" rx="10"/><text x="499.5" y="513.6" class="badge">PASS + exact</text><text x="499.5" y="534.6" class="badge">revision</text></g>
+    <g class="gray"><rect class="pill" x="272.5" y="674" width="84" height="30" rx="10"/><text x="314.5" y="694.6" class="badge">Escalate</text></g>
+    <g class="green"><rect class="pill" x="268.96" y="949" width="56" height="30" rx="10"/><text x="296.96" y="969.6" class="badge">Pass</text></g>
+    <g class="red"><rect class="pill" x="419.96" y="949" width="131" height="30" rx="10"/><text x="485.46" y="969.6" class="badge">Fail or conflict</text></g>
+  </g>
+</svg>

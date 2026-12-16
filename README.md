@@ -1,13 +1,12 @@
 # Ticket Factory Workflow
 
-A small software-delivery line that turns a Markdown ticket into a tested,
-merged change. Builders work in real isolated Git worktrees. An inspector
-reruns acceptance tests in fresh processes, records the exact candidate
-revision, and checks for product-file mutation. A protected-path gate and a
-serial merge queue decide what can land. The queue tests the combined tree
-before making its local merge commit.
+Turn a Markdown ticket into a tested local merge. Builders work in
+isolated Git worktrees. An independent inspector reruns acceptance tests
+in fresh processes, records the exact revision and checks whether the
+tests changed product files. A protected-path check can refer a change
+to a person. A serial queue tests the combined tree before merging.
 
-The workpiece is a four-paper library with case-insensitive title/author
+The sample application is a four-paper library with case-insensitive title/author
 search and a count computed from filtered rows. The demonstration first
 rejects a broken search, inspects its correction, merges it, then escalates a
 passing change that touches a protected security policy.
@@ -33,20 +32,7 @@ inspect the worktrees. Temporary directories are intentionally retained.
 
 ## How the pieces fit
 
-```mermaid
-flowchart LR
-    T[Markdown ticket] --> S[Spec with named acceptance tests]
-    S --> W[Builder Git worktree]
-    W --> I[Fresh inspection subprocesses]
-    I -->|FAIL| W
-    I -->|PASS + exact revision| G[Protected path and diff gate]
-    G -->|Escalate| H[Needs human]
-    G --> Q[Exclusive serial merge queue]
-    Q --> C[Test combined tree]
-    C -->|Pass| M[Local merge commit]
-    C -->|Fail or conflict| R[Rework; main unchanged]
-    T & S & I & G & Q --> L[Supervisor JSON ledger]
-```
+![Ticket Factory Workflow · Architecture and data flow](docs/architecture.svg)
 
 ## Code map
 
